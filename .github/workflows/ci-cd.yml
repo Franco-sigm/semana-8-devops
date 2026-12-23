@@ -1,0 +1,48 @@
+name: CI/CD Agenda Turnos
+
+# Disparadores: se ejecuta en push y pull_request sobre la rama main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # Job 1 (build): valida la configuración de Compose y construye la imagen Docker
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+      - name: Validar docker-compose.yml
+        run: docker compose config -q
+      - name: Construir imagen Agenda Turnos
+        run: docker build -t agenda-turnos:ci .
+
+  # Job 2 (test): depende de build y verifica archivos mínimos y verificacion.html
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+      - name: Verificar archivos y ruta de verificación
+        run: |
+          test -f src/index.html
+          test -f src/styles.css
+          test -f src/verificacion.html
+          grep -q "Agenda Turnos" src/index.html
+          grep -q "OK - Agenda Turnos" src/verificacion.html
+
+  # Job 3 (deploy): depende de test y corre solo en push a main (simulado)
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+      - name: Despliegue simulado controlado
+        run: |
+          echo "Simulación de despliegue Agenda Turnos (puerto 8080, /verificacion.html)"
+          docker compose config -q

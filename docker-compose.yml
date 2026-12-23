@@ -1,0 +1,6 @@
+services:
+  agenda-turnos:
+    build: { context: ., dockerfile: Dockerfile }
+    container_name: agenda-turnos-web
+    ports: ["8080:80"]
+    restart: unless-stopped

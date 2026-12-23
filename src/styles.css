@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; margin: 2rem; background: #f5f7fa; color: #1f2937; }
+header { background: #0f4c81; color: #fff; padding: 1.5rem; border-radius: 8px; }
+header a { color: #dbeafe; }
+section { background: #fff; margin-top: 1rem; padding: 1.25rem; border-radius: 8px; }
+label { display: block; margin: 0.5rem 0; }

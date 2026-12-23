@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Turnos — Portal Médico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Agenda Turnos</h1>
+    <p>Red de Centros de Atención Ambulatoria — Estado: <strong>Operativo (Local)</strong></p>
+    <a href="verificacion.html">Verificación del servicio</a>
+  </header>
+  <main>
+    <section>
+      <h2>Especialidades y horarios disponibles (simulados)</h2>
+      <ul>
+        <li>Medicina General — Lun a Vie 08:30 / 11:00 / 15:30</li>
+        <li>Pediatría — Mar y Jue 09:00 / 14:00</li>
+        <li>Kinesiología — Mié y Vie 10:00 / 16:00</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Solicitud de hora médica (no funcional / vista previa)</h2>
+      <form onsubmit="event.preventDefault(); document.getElementById('msg').textContent='Vista previa local: no se envía solicitud real.';">
+        <label>Nombre: <input type="text" required></label>
+        <label>Especialidad:
+          <select>
+            <option>Medicina General</option>
+            <option>Pediatría</option>
+            <option>Kinesiología</option>
+          </select>
+        </label>
+        <button type="submit">Solicitar hora</button>
+      </form>
+      <p id="msg"></p>
+    </section>
+  </main>
+</body>
+</html>
